@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>RaycastingGameMaker</RootNamespace>
+    <AssemblyName>RaycastingGameMaker</AssemblyName>
+    <!-- The layouts are pixel-exact copies of the original (DPI-unaware) dialogs; let Windows scale the whole window
+         instead of letting bigger fonts push absolutely placed controls around. -->
+    <ApplicationHighDpiMode>DpiUnaware</ApplicationHighDpiMode>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <BaseOutputPath>bin\</BaseOutputPath>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Version>2.4.0</Version>
+    <Product>Raycasting Game Maker (C# port)</Product>
+    <!-- The editor's own exe icon (and the Win32 EXE resource behind MainForm's taskbar/title-bar icon,
+         loaded at runtime from the same file). The embedded "icon.ico" resource below is separate: that
+         one gets written into *Game.exe* by CreateGame, not into this exe. -->
+    <ApplicationIcon>Resources\icon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Game runtime (SDL2-based engine built from ..\..\..\Game\Source). "CreateGame" writes these next to game.pak. -->
+    <EmbeddedResource Include="Resources\Game.exe" LogicalName="Game.exe" />
+    <EmbeddedResource Include="Resources\SDL2.dll" LogicalName="SDL2.dll" />
+    <EmbeddedResource Include="Resources\SDL2_mixer.dll" LogicalName="SDL2_mixer.dll" />
+    <!-- picture of the "Info" window, taken from the original editor -->
+    <EmbeddedResource Include="Resources\about.png" LogicalName="about.png" />
+    <!-- player-start tool icon, shown in the tile palette -->
+    <EmbeddedResource Include="Resources\main.png" LogicalName="main.png" />
+    <!-- default Game.exe icon, used when the user does not choose their own -->
+    <EmbeddedResource Include="Resources\icon.ico" LogicalName="icon.ico" />
+    <EmbeddedResource Include="UI\AmmoHealthForm.resx" />
+    <EmbeddedResource Include="UI\DoorTexturesForm.resx" />
+    <EmbeddedResource Include="UI\MainForm.resx" />
+    <EmbeddedResource Include="UI\PasswordForm.resx" />
+    <EmbeddedResource Include="UI\SmallForms.resx" />
+    <EmbeddedResource Include="UI\SoundsForm.resx" />
+    <EmbeddedResource Include="UI\TreasuresForm.resx" />
+    <EmbeddedResource Include="UI\WallTexturesForm.resx" />
+    <EmbeddedResource Include="UI\WeaponsForm.resx" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="bin\**;obj\**" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,19 @@
+# Build output
+/bin/
+/obj/
+
+# Visual Studio
+.vs/
+*.csproj.user
+*.user
+
+# Workspace/runtime files the editor writes next to its own exe when run
+# in-place (pakpassword.txt, rgmsys/, GameBitmaps/, Help/) - not source.
+/bin/**/pakpassword.txt
+/bin/**/rgmsys/
+
+# Compiled game engine + its runtime deps, built separately from Game/Source (its own
+# repo) - not checked in here. See Resources/README.md for how to provide them locally.
+/Resources/Game.exe
+/Resources/SDL2.dll
+/Resources/SDL2_mixer.dll
